@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 3: Responsive CSS3 Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070E20;
+      --surface: #0F1C3A;
+      --border: rgba(0, 229, 255, 0.20);
+      --primary: #00E5FF;
+      --accent-gold: #FFD166;
+      --text: #F4F8FF;
+      --muted: #9DB5DC;
+      --tag-bg: rgba(0, 229, 255, 0.14);
+      --hover-shadow: 0 12px 26px rgba(0, 229, 255, 0.22);
+    }
+    [data-theme="light"] {
+      --bg: #EEF4FF;
+      --surface: #FFFFFF;
+      --border: rgba(0, 112, 209, 0.20);
+      --primary: #0066CC;
+      --accent-gold: #D98A00;
+      --text: #0D1B38;
+      --muted: #4A608A;
+      --tag-bg: rgba(0, 112, 209, 0.12);
+      --hover-shadow: 0 10px 24px rgba(0, 112, 209, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      padding: 1.25rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      color: var(--accent-gold);
+    }
+    .wrapper { max-width: 980px; margin: 0 auto; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 2px solid var(--primary); }
+    .navbar .brand { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .navbar ul { list-style: none; display: flex; gap: 1.25rem; }
+    .navbar a { text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.92rem; }
+    .navbar a:hover { text-decoration: underline; }
+    .hero { margin-top: 1.25rem; padding: 1.35rem; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; }
+    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: 1.45rem; color: var(--text); }
+    .hero p { color: var(--muted); margin-top: 0.45rem; font-size: 0.94rem; }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.25rem; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--hover-shadow); }
+    .card h3 { font-family: 'Fredoka', sans-serif; color: var(--primary); margin-bottom: 0.45rem; font-size: 1.1rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .tag { display: inline-block; margin-top: 0.9rem; padding: 0.22rem 0.7rem; border-radius: 999px; background: var(--tag-bg); color: var(--primary); font-size: 0.78rem; font-weight: 700; width: fit-content; }
+    footer { margin-top: 1.5rem; padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    @media (min-width: 768px) {
+      .project-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <nav class="navbar">
+      <div class="brand">Pujan Raj Joshi – CSS3 Demo</div>
+      <ul>
+        <li><a href="index.html">&larr; Back to Portfolio</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+    <section class="hero">
+      <h1>Mobile-First Responsive Layout</h1>
+      <p>Use the Mobile (375px) / Desktop (100%) buttons above to observe the CSS Grid transition from 1 column to 3 columns via <code>@media (min-width: 768px)</code>.</p>
+    </section>
+    <main class="project-grid" id="projects">
+      <article class="card">
+        <div>
+          <h3>CSS Box Model</h3>
+          <p>Applies <code>box-sizing: border-box</code> globally so padding and borders never break column widths.</p>
+        </div>
+        <span class="tag">Layout Control</span>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Flexbox Navigation</h3>
+          <p>Uses <code>display: flex</code> with <code>justify-content: space-between</code> for clean 1D alignment.</p>
+        </div>
+        <span class="tag">1D Alignment</span>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Responsive CSS Grid</h3>
+          <p>Two-dimensional grid tracks controlled via a mobile-first <code>@media (min-width: 768px)</code> breakpoint.</p>
+        </div>
+        <span class="tag">2D Grid System</span>
+      </article>
+    </main>
+    <footer>
+      <p>Styled via <code>styles.css</code> custom properties, Flexbox, and CSS Grid.</p>
+    </footer>
+  </div>
+  <script>
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_THEME") {
+        document.documentElement.setAttribute("data-theme", e.data.theme);
+      }
+    });
+  </script>
+</body>
+</html>

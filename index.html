@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pujan Raj Joshi | Astro Bot Full Stack ePortfolio (CET138)</title>
+
+  <!-- Google Fonts: Fredoka (Playful Astro Bot Display), Outfit (Clean Futuristic UI), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons 1.11.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- JSZip for exporting the multi-file GitHub Pages ZIP bundle -->
+  
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating PlayStation Symbols Background -->
+  <div class="ps-bg-symbols" aria-hidden="true">
+    <span class="ps-sym tri">▵</span>
+    <span class="ps-sym cir">◯</span>
+    <span class="ps-sym crs">×</span>
+    <span class="ps-sym sqr">□</span>
+  </div>
+
+  <!-- DualSense Lightbar Scroll Progress -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top astro-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <span class="bot-visor-mini" aria-hidden="true"><span></span><span></span></span>
+        Pujan Raj Joshi
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNav" aria-controls="portfolioNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" style="color: var(--text-main);"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="portfolioNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fullstack">1. Full Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="#html5">2. HTML5</a></li>
+          <li class="nav-item"><a class="nav-link" href="#css3">3. CSS3</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bootstrap">4. Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#javascript">5. JavaScript</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle cosmic dark and ceramic light theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+            <span id="themeLabel">Ceramic Day</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       HERO SECTION: ASTRO BOT WORLD TITLE + RETRO MACINTOSH ON TOP RIGHT
+       ========================================================================= -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <!-- Left Column: Big Astro Bot Name + About Me -->
+        <div class="col-lg-7">
+          <span class="astro-pill mb-3">
+            <i class="bi bi-controller"></i> CET138 Full Stack World · PlayStation Astro Theme
+          </span>
+
+          <h1 class="astro-hero-name mb-2">Pujan Raj Joshi</h1>
+          <div class="astro-hero-sub">Aspiring Full Stack Web Developer</div>
+          <div class="dualsense-bar" aria-hidden="true"></div>
+
+          <div id="about" class="astro-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h2 class="h4 fw-bold mb-0" style="color: var(--astro-cyan);">About me</h2>
+              <span class="mono-font small" style="color: var(--ps-green);">▵ ◯ × □</span>
+            </div>
+            <p class="mb-3" style="font-size: 1rem;">
+              My name is Pujan Raj Joshi, and this portfolio is my way of showing what I understand so far.
+            </p>
+            <p class="text-muted-custom mb-0" style="font-size: 0.96rem;">
+              I'm still learning. I can write HTML and CSS, I use Bootstrap for layouts and components, and I'm practising JavaScript. I haven't studied server-side programming or databases in depth yet, so that is what I want to learn next. After university I'd like to work as a web developer.
+            </p>
+          </div>
+        </div>
+
+        <!-- Top-Right Column: Collectible Vintage Macintosh 128K Artifact -->
+        <div class="col-lg-5">
+          <div class="mac-pedestal-wrap">
+            <div class="mac-halo" aria-hidden="true"></div>
+
+            <div class="retro-mac-unit" id="retroMacTrigger" role="button" tabindex="0" aria-label="Interactive Retro Macintosh: click to switch Astro Bot visor and terminal mode" title="Click the Retro Mac screen!">
+              <!-- Custom Detailed Vintage Macintosh 128K + Keyboard SVG -->
+              <svg class="mac-svg" viewBox="0 0 380 390" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Classic Beige Plastic Gradients -->
+                  <linearGradient id="macFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#EDE4C8"></stop>
+                    <stop offset="100%" stop-color="#D6C9A3"></stop>
+                  </linearGradient>
+                  <linearGradient id="macSide" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#C9BC94"></stop>
+                    <stop offset="100%" stop-color="#A89B75"></stop>
+                  </linearGradient>
+                  <linearGradient id="macTop" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F5EED6"></stop>
+                    <stop offset="100%" stop-color="#DFD4B1"></stop>
+                  </linearGradient>
+                  <linearGradient id="crtScreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#071630"></stop>
+                    <stop offset="55%" stop-color="#0B2248"></stop>
+                    <stop offset="100%" stop-color="#050F24"></stop>
+                  </linearGradient>
+                  <linearGradient id="crtGlare" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"></stop>
+                    <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.06"></stop>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                  <linearGradient id="kbBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#EFE7CE"></stop>
+                    <stop offset="100%" stop-color="#CFC29B"></stop>
+                  </linearGradient>
+                  <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                    <feMerge>
+                      <feMergeNode in="blur"></feMergeNode>
+                      <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- 3D Top Bevel -->
+                <polygon points="56,28 84,12 292,12 316,28" fill="url(#macTop)" stroke="#B6A882" stroke-width="1.2"></polygon>
+                <!-- Recessed Handle Groove on Top -->
+                <rect x="148" y="16" width="84" height="7" rx="3" fill="#B5A882"></rect>
+
+                <!-- 3D Left Side Panel -->
+                <polygon points="56,28 84,12 84,262 56,284" fill="url(#macSide)" stroke="#9B8E69" stroke-width="1.2"></polygon>
+                <!-- Side Cooling Vents -->
+                <g stroke="#857856" stroke-width="2" stroke-linecap="round">
+                  <line x1="62" y1="226" x2="77" y2="215"></line>
+                  <line x1="62" y1="234" x2="77" y2="223"></line>
+                  <line x1="62" y1="242" x2="77" y2="231"></line>
+                  <line x1="62" y1="250" x2="77" y2="239"></line>
+                  <line x1="62" y1="258" x2="77" y2="247"></line>
+                </g>
+
+                <!-- Main Front Chassis -->
+                <rect x="78" y="26" width="238" height="258" rx="14" fill="url(#macFront)" stroke="#B5A780" stroke-width="1.6"></rect>
+                <!-- Recessed Inner Frame -->
+                <rect x="94" y="42" width="206" height="162" rx="12" fill="#C4B68F" stroke="#F6F0DC" stroke-width="1.5"></rect>
+                <!-- Deep CRT Bezel -->
+                <rect x="103" y="51" width="188" height="144" rx="16" fill="#0B1322" stroke="#8C8060" stroke-width="2"></rect>
+                <!-- CRT Curved Glass Screen -->
+                <rect x="109" y="57" width="176" height="132" rx="13" fill="url(#crtScreen)"></rect>
+
+                <!-- Astro Bot Mode (Default Inside CRT) -->
+                <g id="macAstroFace">
+                  <!-- Glowing Cyan Astro Eyes -->
+                  <rect class="mac-led-eye" x="147" y="96" width="26" height="40" rx="13" fill="#00E5FF" filter="url(#cyanGlow)"></rect>
+                  <rect class="mac-led-eye" x="219" y="96" width="26" height="40" rx="13" fill="#00E5FF" filter="url(#cyanGlow)"></rect>
+                  <!-- Cute Playful Smile Arc -->
+                  <path d="M 183 144 Q 196 154 209 144" fill="none" stroke="#00E5FF" stroke-width="3.5" stroke-linecap="round" filter="url(#cyanGlow)"></path>
+                  <!-- Status Text -->
+                  <text x="197" y="176" text-anchor="middle" fill="#7CF7FF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ASTRO.MAC // CLICK ME</text>
+                </g>
+
+                <!-- Retro Terminal Mode (Toggled on Click) -->
+                <g id="macTerminalView" style="display:none;">
+                  <text x="122" y="84" fill="#2CE69B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">&gt; BOOT PUJAN_OS v1.0</text>
+                  <text x="122" y="104" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="9.5">&gt; HTML5 / CSS3 .... OK</text>
+                  <text x="122" y="122" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="9.5">&gt; BOOTSTRAP 5 ..... OK</text>
+                  <text x="122" y="140" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="9.5">&gt; JAVASCRIPT ...... OK</text>
+                  <text x="122" y="160" fill="#FFD166" font-family="JetBrains Mono, monospace" font-size="9.5">&gt; 5 DEMOS LOADED!</text>
+                  <text x="122" y="178" fill="#FF4D8D" font-family="JetBrains Mono, monospace" font-size="9">&gt; READY, PUJAN_</text>
+                </g>
+
+                <!-- CRT Glass Specular Highlight -->
+                <path d="M 113 62 Q 197 56 281 62 L 281 116 Q 190 96 113 125 Z" fill="url(#crtGlare)" pointer-events="none"></path>
+
+                <!-- Floppy Disk Drive Slot (Right Side) -->
+                <rect x="200" y="226" width="84" height="14" rx="3" fill="#B8AB85" stroke="#EFE7CE" stroke-width="1"></rect>
+                <rect x="206" y="230" width="72" height="6" rx="2" fill="#1C2430"></rect>
+                <rect x="256" y="228" width="14" height="10" rx="2" fill="#2CE69B" opacity="0.75"></rect>
+
+                <!-- Iconic Retro Rainbow Badge (Bottom Left) -->
+                <rect x="103" y="236" width="22" height="24" rx="4" fill="#EFE8D4" stroke="#AFA27D" stroke-width="1"></rect>
+                <rect x="108" y="241" width="12" height="2.4" rx="1" fill="#2CE69B"></rect>
+                <rect x="108" y="244" width="12" height="2.4" rx="1" fill="#FFD166"></rect>
+                <rect x="108" y="247" width="12" height="2.4" rx="1" fill="#FF7B54"></rect>
+                <rect x="108" y="250" width="12" height="2.4" rx="1" fill="#FF4D8D"></rect>
+                <rect x="108" y="253" width="12" height="2.4" rx="1" fill="#0070D1"></rect>
+
+                <!-- Glowing Cyan Power LED -->
+                <circle cx="284" cy="256" r="4" fill="#00E5FF" filter="url(#cyanGlow)"></circle>
+
+                <!-- Retro Mechanical Keyboard Deck -->
+                <polygon points="44,292 336,292 356,368 24,368" fill="url(#kbBody)" stroke="#AFA27D" stroke-width="1.6"></polygon>
+                <polygon points="24,368 356,368 350,380 30,380" fill="#B2A47C"></polygon>
+
+                <!-- Keyboard Keycap Rows -->
+                <g fill="#7C8594" stroke="#5D6675" stroke-width="0.8">
+                  <!-- Row 1 -->
+                  <rect x="58" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="82" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="106" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="130" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="154" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="178" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="202" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="226" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="250" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="274" y="300" width="20" height="12" rx="2"></rect>
+                  <rect x="298" y="300" width="24" height="12" rx="2"></rect>
+                  <!-- Row 2 -->
+                  <rect x="52" y="316" width="26" height="12" rx="2"></rect>
+                  <rect x="82" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="106" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="130" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="154" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="178" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="202" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="226" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="250" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="274" y="316" width="20" height="12" rx="2"></rect>
+                  <rect x="298" y="316" width="30" height="12" rx="2" fill="#0070D1"></rect>
+                  <!-- Row 3 -->
+                  <rect x="46" y="332" width="32" height="12" rx="2"></rect>
+                  <rect x="82" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="106" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="130" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="154" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="178" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="202" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="226" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="250" y="332" width="20" height="12" rx="2"></rect>
+                  <rect x="274" y="332" width="58" height="12" rx="2"></rect>
+                  <!-- Row 4 + Spacebar -->
+                  <rect x="42" y="348" width="28" height="12" rx="2"></rect>
+                  <rect x="74" y="348" width="28" height="12" rx="2"></rect>
+                  <rect x="106" y="348" width="160" height="12" rx="3" fill="#B8A97C" stroke="#8C7E58"></rect>
+                  <rect x="270" y="348" width="28" height="12" rx="2"></rect>
+                  <rect x="302" y="348" width="34" height="12" rx="2"></rect>
+                </g>
+              </svg>
+            </div>
+
+            <span class="mac-caption-pill">
+              <i class="bi bi-cpu-fill"></i> Vintage Mac Artifact • Click Screen to Toggle
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Competency Bar -->
+      <div class="row g-3 mt-4">
+        <div class="col-md-4">
+          <a href="#fullstack" class="competency-chip">
+            <i class="bi bi-layers-fill"></i>
+            <div>
+              <div class="fw-bold small">Full Stack Architecture</div>
+              <div class="text-muted-custom" style="font-size: 0.8rem;">Client-server HTTP flow, JSON APIs &amp; SQL</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="#html5" class="competency-chip">
+            <i class="bi bi-filetype-html"></i>
+            <div>
+              <div class="fw-bold small">Semantic HTML5 &amp; CSS3</div>
+              <div class="text-muted-custom" style="font-size: 0.8rem;">WCAG landmarks, Flexbox, Grid &amp; Media Queries</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="#bootstrap" class="competency-chip">
+            <i class="bi bi-bootstrap-fill"></i>
+            <div>
+              <div class="fw-bold small">Bootstrap 5 &amp; JavaScript</div>
+              <div class="text-muted-custom" style="font-size: 0.8rem;">12-column grids, DOM events &amp; localStorage</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: WHAT IS FULL STACK DEVELOPMENT?
+       ========================================================================= -->
+  <section id="fullstack" class="section-block">
+    <div class="container">
+      <div class="mb-4 reveal">
+        <span class="astro-pill mb-2">World 01 • Architecture</span>
+        <h2 class="display-6 fw-bold mb-3">What is Full Stack Development?</h2>
+        <p class="text-muted-custom col-lg-9">
+          Full stack development combines the <strong style="color: var(--text-main);">front-end</strong> (the interface rendered in the browser with HTML, CSS, Bootstrap, and JavaScript), the <strong style="color: var(--text-main);">back-end</strong> (server-side validation, APIs, and business logic), and the <strong style="color: var(--text-main);">database layer</strong> (persistent SQL or NoSQL storage) into one end-to-end system communicating over HTTP/HTTPS.
+        </p>
+      </div>
+
+      <div class="row g-3 mb-4 reveal">
+        <div class="col-md-4">
+          <div class="astro-card p-3 h-100">
+            <h3 class="h5 fw-bold" style="color: var(--astro-cyan);"><i class="bi bi-window me-2"></i>1. Front-End</h3>
+            <p class="small text-muted-custom mb-0">Captures user actions, validates inputs in the browser, and sends structured HTTP requests (GET, POST, PUT, DELETE).</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="astro-card p-3 h-100">
+            <h3 class="h5 fw-bold" style="color: var(--ps-gold);"><i class="bi bi-hdd-network me-2"></i>2. Back-End Server</h3>
+            <p class="small text-muted-custom mb-0">Receives payloads, enforces server-side security and validation, executes prepared SQL statements, and returns JSON status codes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="astro-card p-3 h-100">
+            <h3 class="h5 fw-bold" style="color: var(--ps-green);"><i class="bi bi-database me-2"></i>3. Database Layer</h3>
+            <p class="small text-muted-custom mb-0">Stores relational tables reliably (such as MySQL or PostgreSQL) so data persists across sessions and devices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO 1: FULL STACK INQUIRY FLOW -->
+      <div class="astro-card p-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <div>
+            <span class="ps-badge-pill mb-2">Demo 1 • fullstack-demo.html</span>
+            <h3 class="h4 fw-bold mb-0">Full Stack Request–Response &amp; Database Flow</h3>
+          </div>
+          <button class="btn btn-outline-astro btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#srcDemo1" aria-expanded="false">
+            <i class="bi bi-code-slash me-1"></i> Source Code
+          </button>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="astro-card-inner p-3 p-md-4 h-100">
+              <h4 class="h6 fw-bold mb-3" style="color: var(--astro-cyan);">1. Front-End Client Form (HTML + JS)</h4>
+              <form id="inquiryForm" novalidate="">
+                <div class="mb-3">
+                  <label for="fsName" class="form-label small fw-semibold">Full Name</label>
+                  <input type="text" id="fsName" class="form-control astro-input" placeholder="e.g. Alex Taylor" required="">
+                </div>
+                <div class="mb-3">
+                  <label for="fsEmail" class="form-label small fw-semibold">Email Address</label>
+                  <input type="email" id="fsEmail" class="form-control astro-input" placeholder="e.g. alex@example.com" required="">
+                </div>
+                <div class="mb-3">
+                  <label for="fsTopic" class="form-label small fw-semibold">Inquiry Topic</label>
+                  <input type="text" id="fsTopic" class="form-control astro-input" placeholder="e.g. Junior Developer Interview" required="">
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-astro btn-sm">
+                    <i class="bi bi-send me-1"></i> Send HTTP POST Request
+                  </button>
+                  <button type="button" id="clearDbBtn" class="btn btn-outline-astro btn-sm">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Mock DB
+                  </button>
+                </div>
+              </form>
+              <div id="fsStatusBox" class="status-banner" role="status"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="astro-card-inner p-3 p-md-4 h-100">
+              <h4 class="h6 fw-bold mb-2" style="color: var(--ps-gold);">2. Server-Side Processing Log (Simulated PHP / API)</h4>
+              <p class="small text-muted-custom mb-2">Shows the JSON request body, server validation result, and parameterised SQL statement executed:</p>
+              <pre id="fsServerLog" class="server-log-box">Waiting for client HTTP POST request...</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="astro-card-inner p-3 p-md-4 mt-4">
+          <h4 class="h6 fw-bold mb-3" style="color: var(--ps-green);">3. Database Layer (Persisted Records in <code>inquiries</code> Table)</h4>
+          <div class="table-responsive">
+            <table class="table astro-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Topic</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+              <tbody id="fsDbTableBody"><tr><td>1</td><td>Sarah Jenkins</td><td>sarah.j@techcorp.co.uk</td><td>Graduate Full Stack Role</td><td>2026-12-10 09:30</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="collapse mt-3" id="srcDemo1">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small mono-font text-muted-custom">fullstack-demo.html (Client Fetch + Server Endpoint Logic)</span>
+            <button type="button" class="btn btn-outline-astro btn-sm copy-code-btn" data-target="codeDemo1">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
+          <pre id="codeDemo1" class="code-panel">// Simulated back-end API endpoint (POST /api/inquiries.php)
+function mockServerEndpoint(payload) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!payload.name || payload.name.length &lt; 2) {
+    return { status: 400, message: "400 Bad Request: Name must be at least 2 characters." };
+  }
+  if (!emailRegex.test(payload.email)) {
+    return { status: 400, message: "400 Bad Request: Invalid email address format." };
+  }
+  if (!payload.topic || payload.topic.length &lt; 3) {
+    return { status: 400, message: "400 Bad Request: Topic is required." };
+  }
+  // Prepared SQL equivalent:
+  // INSERT INTO inquiries (name, email, topic) VALUES (:name, :email, :topic);
+  return { status: 201, message: "201 Created: Inquiry saved to database." };
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: HTML5
+       ========================================================================= -->
+  <section id="html5" class="section-block">
+    <div class="container">
+      <div class="mb-4 reveal">
+        <span class="astro-pill mb-2">World 02 • Structure &amp; Accessibility</span>
+        <h2 class="display-6 fw-bold mb-3">HTML (HyperText Markup Language)</h2>
+        <p class="text-muted-custom col-lg-9">
+          HTML5 gives web pages meaningful structure through semantic landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>), accessible data tables with <code>&lt;caption&gt;</code> and <code>scope="col"</code>, explicit <code>&lt;label for&gt;</code> pairings, and native browser form validation.
+        </p>
+      </div>
+
+      <!-- DEMO 2: HTML5 IFRAME -->
+      <div class="astro-card p-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <span class="ps-badge-pill mb-2">Demo 2 • html-demo.html</span>
+            <h3 class="h4 fw-bold mb-0">Semantic HTML5 Developer Profile &amp; Native Form Validation</h3>
+          </div>
+          <button class="btn btn-outline-astro btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#srcDemo2" aria-expanded="false">
+            <i class="bi bi-code-slash me-1"></i> Source Code
+          </button>
+        </div>
+
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-url">examples/html-demo.html</div>
+            <span class="ps-badge-pill">Semantic HTML5</span>
+          </div>
+          <iframe id="htmlDemoFrame" class="demo-iframe" style="height: 540px;" title="Demo 2: Semantic HTML5 Developer Profile"></iframe>
+        </div>
+
+        <div class="collapse mt-3" id="srcDemo2">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small mono-font text-muted-custom">examples/html-demo.html (Semantic Landmarks &amp; Native Validation)</span>
+            <button type="button" class="btn btn-outline-astro btn-sm copy-code-btn" data-target="codeDemo2">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
+          <pre id="codeDemo2" class="code-panel">&lt;header&gt;
+  &lt;h1&gt;Pujan Raj Joshi – Junior Full Stack Developer&lt;/h1&gt;
+  &lt;nav aria-label="Primary Navigation"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#about"&gt;About Me&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#skills"&gt;Core Skills&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#contact"&gt;Contact Form&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id="contact"&gt;
+    &lt;form action="#contact" method="get"&gt;
+      &lt;label for="fullname"&gt;Full Name:&lt;/label&gt;
+      &lt;input type="text" id="fullname" name="fullname" required minlength="2"&gt;
+      &lt;label for="email"&gt;Email Address:&lt;/label&gt;
+      &lt;input type="email" id="email" name="email" required&gt;
+      &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: CSS3
+       ========================================================================= -->
+  <section id="css3" class="section-block">
+    <div class="container">
+      <div class="mb-4 reveal">
+        <span class="astro-pill mb-2">World 03 • Presentation &amp; Layout</span>
+        <h2 class="display-6 fw-bold mb-3">CSS (Cascading Style Sheets)</h2>
+        <p class="text-muted-custom col-lg-9">
+          CSS separates visual presentation from HTML structure using custom properties (<code>:root</code> variables), the Box Model (<code>box-sizing: border-box</code>), Flexbox for 1D alignment, CSS Grid for 2D responsive card layouts, hover transitions, and mobile-first <code>@media</code> queries.
+        </p>
+      </div>
+
+      <!-- DEMO 3: CSS3 RESPONSIVE IFRAME -->
+      <div class="astro-card p-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <span class="ps-badge-pill mb-2">Demo 3 • css-demo.html + styles.css</span>
+            <h3 class="h4 fw-bold mb-0">Responsive CSS3 Layout (Flexbox &amp; Grid)</h3>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Viewport preview size">
+              <button type="button" id="cssMobileBtn" class="btn btn-outline-astro">
+                <i class="bi bi-phone me-1"></i> Mobile (375px)
+              </button>
+              <button type="button" id="cssDesktopBtn" class="btn btn-outline-astro active">
+                <i class="bi bi-laptop me-1"></i> Desktop (100%)
+              </button>
+            </div>
+            <button class="btn btn-outline-astro btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#srcDemo3" aria-expanded="false">
+              <i class="bi bi-code-slash me-1"></i> Source Code
+            </button>
+          </div>
+        </div>
+
+        <div id="cssBrowserFrame" class="browser-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-url">examples/css-demo.html (styles.css)</div>
+            <span id="cssViewportBadge" class="ps-badge-pill">Desktop ≥ 768px (3 Columns)</span>
+          </div>
+          <iframe id="cssDemoFrame" class="demo-iframe" style="height: 500px;" title="Demo 3: Responsive CSS3 Layout"></iframe>
+        </div>
+
+        <div class="collapse mt-3" id="srcDemo3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small mono-font text-muted-custom">examples/styles.css (Variables, Flexbox, CSS Grid &amp; Media Query)</span>
+            <button type="button" class="btn btn-outline-astro btn-sm copy-code-btn" data-target="codeDemo3">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
+          <pre id="codeDemo3" class="code-panel">:root {
+  --bg: #070E20;
+  --surface: #0F1C3A;
+  --primary: #00E5FF;
+  --ps-blue: #0070D1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.project-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+.card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { transform: translateY(-4px); border-color: var(--primary); }
+@media (min-width: 768px) {
+  .project-grid { grid-template-columns: repeat(3, 1fr); }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: BOOTSTRAP FRAMEWORK
+       ========================================================================= -->
+  <section id="bootstrap" class="section-block">
+    <div class="container">
+      <div class="mb-4 reveal">
+        <span class="astro-pill mb-2">World 04 • UI Framework</span>
+        <h2 class="display-6 fw-bold mb-3">Bootstrap Framework</h2>
+        <p class="text-muted-custom col-lg-9">
+          Bootstrap 5 accelerates responsive design with a mobile-first 12-column Flexbox grid (<code>col-12 col-md-6 col-lg-4</code>), utility classes, collapsible navbars, alerts, cards, and accessible JavaScript components such as modals triggered declaratively with <code>data-bs-toggle</code>.
+        </p>
+      </div>
+
+      <!-- DEMO 4: BOOTSTRAP 5 SHOWCASE -->
+      <div class="astro-card p-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <span class="ps-badge-pill mb-2">Demo 4 • bootstrap-demo.html</span>
+            <h3 class="h4 fw-bold mb-0">Bootstrap 5 Responsive Project Showcase &amp; Modal</h3>
+          </div>
+          <button class="btn btn-outline-astro btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#srcDemo4" aria-expanded="false">
+            <i class="bi bi-code-slash me-1"></i> Source Code
+          </button>
+        </div>
+
+        <div class="border rounded-4 overflow-hidden" style="border-color: var(--border-strong) !important;">
+          <div class="bs-embed-nav d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="astro-font fw-bold" style="color: var(--astro-cyan);">DevPortfolio</span>
+            <div class="d-flex gap-3 small">
+              <span class="text-muted-custom">Examples Hub</span>
+              <span class="fw-semibold" style="color: var(--text-main);">Projects</span>
+            </div>
+          </div>
+
+          <div class="bs-embed-body">
+            <div class="p-3 rounded-3 mb-4 small" style="background-color: var(--astro-cyan-soft); border: 1px solid var(--border-strong); color: var(--text-main);">
+              <strong style="color: var(--astro-cyan);">Bootstrap 5 Grid Demo:</strong> Resize the viewport to test the 12-column responsive grid (<code>col-12 col-md-6 col-lg-4</code>) and click <em>View Architecture</em> to launch the interactive modal.
+            </div>
+
+            <h4 class="h5 fw-bold mb-3">Featured Projects</h4>
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bs-embed-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title h6 fw-bold" style="color: var(--astro-cyan);">Cit-E Cycling Portal</h5>
+                    <p class="card-text small text-muted-custom flex-grow-1">PHP, MySQL, and Bootstrap 5 competition portal with admin authentication and score tracking.</p>
+                    <button type="button" class="btn btn-astro btn-sm mt-2 align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">
+                      View Architecture
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bs-embed-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title h6 fw-bold" style="color: var(--ps-gold);">Responsive UI Kit</h5>
+                    <p class="card-text small text-muted-custom flex-grow-1">Demonstrates Bootstrap spacing utilities, responsive cards, alerts, and accessible buttons.</p>
+                    <span class="ps-badge-pill mt-2 align-self-start">Bootstrap 5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bs-embed-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title h6 fw-bold" style="color: var(--ps-green);">Mobile-First Tables</h5>
+                    <p class="card-text small text-muted-custom flex-grow-1">Uses <code>.table-responsive</code> to prevent horizontal overflow on smartphone screens.</p>
+                    <span class="badge rounded-pill mt-2 align-self-start" style="background: rgba(44, 230, 155, 0.16); color: var(--ps-green);">Mobile Ready</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapse mt-3" id="srcDemo4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small mono-font text-muted-custom">examples/bootstrap-demo.html (12-Column Grid &amp; Modal Trigger)</span>
+            <button type="button" class="btn btn-outline-astro btn-sm copy-code-btn" data-target="codeDemo4">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
+          <pre id="codeDemo4" class="code-panel">&lt;div class="row g-4"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+    &lt;div class="card h-100 shadow-sm"&gt;
+      &lt;div class="card-body d-flex flex-column"&gt;
+        &lt;h5 class="card-title"&gt;Cit-E Cycling Portal&lt;/h5&gt;
+        &lt;button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#infoModal"&gt;
+          View Architecture
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: JAVASCRIPT
+       ========================================================================= -->
+  <section id="javascript" class="section-block">
+    <div class="container">
+      <div class="mb-4 reveal">
+        <span class="astro-pill mb-2">World 05 • Interactivity &amp; Persistence</span>
+        <h2 class="display-6 fw-bold mb-3">JavaScript (ES6+)</h2>
+        <p class="text-muted-custom col-lg-9">
+          JavaScript powers client-side interactivity through safe DOM creation (<code>createElement</code> and <code>textContent</code>), event listeners (clicks, keyboard Enter, live input), input validation, array filtering, and browser persistence using <code>localStorage</code>.
+        </p>
+      </div>
+
+      <!-- DEMO 5: INTERACTIVE SKILL TRACKER -->
+      <div class="astro-card p-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <div>
+            <span class="ps-badge-pill mb-2">Demo 5 • javascript-demo.html</span>
+            <h3 class="h4 fw-bold mb-0">Interactive Skill Filter &amp; Persistent Tracker</h3>
+          </div>
+          <button class="btn btn-outline-astro btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#srcDemo5" aria-expanded="false">
+            <i class="bi bi-code-slash me-1"></i> Source Code
+          </button>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <div class="input-group">
+              <input type="text" id="skillInput" class="form-control astro-input" placeholder="Add a technical skill (e.g. MySQL, Git)">
+              <button type="button" id="addSkillBtn" class="btn btn-astro ms-2">
+                <i class="bi bi-plus-lg me-1"></i> Add Skill
+              </button>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <input type="text" id="filterInput" class="form-control astro-input" placeholder="Filter skills in real time...">
+          </div>
+        </div>
+
+        <p id="skillErrorMsg" class="small fw-semibold mb-2" style="color: var(--danger); min-height: 1.25rem;" role="alert"></p>
+        <ul id="skillList" class="list-unstyled mb-2"><li class="skill-item"><span class="fw-semibold">HTML5</span><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3">Remove</button></li><li class="skill-item"><span class="fw-semibold">CSS3</span><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3">Remove</button></li><li class="skill-item"><span class="fw-semibold">Bootstrap 5</span><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3">Remove</button></li><li class="skill-item"><span class="fw-semibold">JavaScript (ES6+)</span><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3">Remove</button></li><li class="skill-item"><span class="fw-semibold">PHP &amp; PDO</span><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3">Remove</button></li></ul>
+        <p id="skillCountInfo" class="small text-muted-custom mb-0">Showing 5 of 5 saved skills (persisted in localStorage).</p>
+
+        <div class="collapse mt-3" id="srcDemo5">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small mono-font text-muted-custom">examples/javascript-demo.html (DOM Updates, Filter &amp; localStorage)</span>
+            <button type="button" class="btn btn-outline-astro btn-sm copy-code-btn" data-target="codeDemo5">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
+          <pre id="codeDemo5" class="code-panel">let skills = JSON.parse(localStorage.getItem("devSkills")) || [
+  "HTML5", "CSS3", "Bootstrap 5", "JavaScript (ES6+)", "PHP &amp; PDO"
+];
+
+function renderSkills(filterText = "") {
+  skillList.innerHTML = "";
+  const filtered = skills.filter(s =&gt; s.toLowerCase().includes(filterText.toLowerCase()));
+  filtered.forEach(skill =&gt; {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = skill;
+    li.appendChild(span);
+    skillList.appendChild(li);
+  });
+}
+
+filterInput.addEventListener("input", (e) =&gt; renderSkills(e.target.value));</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="py-4 border-top" style="border-color: var(--border-subtle) !important;">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="bot-visor-mini" aria-hidden="true"><span></span><span></span></span>
+        <span class="astro-font fw-bold">Pujan Raj Joshi</span>
+        <span class="text-muted-custom small">• CET138 Full Stack Development ePortfolio</span>
+      </div>
+      <a href="#home" class="btn btn-outline-astro btn-sm">
+        <i class="bi bi-arrow-up me-1"></i> Back to Top
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="backToTopBtn" aria-label="Scroll back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap Modal for Demo 4 -->
+  <div class="modal fade astro-modal" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title astro-font fw-bold" id="infoModalLabel" style="color: var(--astro-cyan);">Project Architecture</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="modalCloseX"></button>
+        </div>
+        <div class="modal-body text-muted-custom">
+          Built with Bootstrap 5 responsive components, prepared PDO database queries, and server-side session authentication.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-astro btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. RETRO MACINTOSH INTERACTIVE SCREEN TOGGLE
+       ========================================================================= */
+    function initRetroMacArtifact() {
+      const macUnit = document.getElementById("retroMacTrigger");
+      const faceGroup = document.getElementById("macAstroFace");
+      const termGroup = document.getElementById("macTerminalView");
+      if (!macUnit || !faceGroup || !termGroup) return;
+
+      let showingTerminal = false;
+      function toggleScreen() {
+        showingTerminal = !showingTerminal;
+        faceGroup.style.display = showingTerminal ? "none" : "inline";
+        termGroup.style.display = showingTerminal ? "inline" : "none";
+      }
+
+      macUnit.addEventListener("click", toggleScreen);
+      macUnit.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleScreen();
+        }
+      });
+    }
+
+    /* =========================================================================
+       2. THEME SYSTEM (COSMIC NIGHT / CERAMIC DAY + IFRAME SYNC)
+       ========================================================================= */
+    function syncIframeThemes(theme) {
+      ["htmlDemoFrame", "cssDemoFrame"].forEach((id) => {
+        const frame = document.getElementById(id);
+        if (!frame) return;
+        try {
+          if (frame.contentDocument && frame.contentDocument.documentElement) {
+            frame.contentDocument.documentElement.setAttribute("data-theme", theme);
+          }
+        } catch (err) {
+          // Fallback if cross-origin
+        }
+        try {
+          frame.contentWindow.postMessage({ type: "SET_THEME", theme }, "*");
+        } catch (err) {
+          // Ignore if iframe not ready
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("portfolioTheme", theme);
+
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+      const closeX = document.getElementById("modalCloseX");
+
+      if (theme === "light") {
+        icon.className = "bi bi-moon-stars-fill";
+        label.textContent = "Cosmic Night";
+        if (closeX) closeX.classList.remove("btn-close-white");
+      } else {
+        icon.className = "bi bi-sun-fill";
+        label.textContent = "Ceramic Day";
+        if (closeX) closeX.classList.add("btn-close-white");
+      }
+
+      syncIframeThemes(theme);
+    }
+
+    function initThemeToggle() {
+      const saved = localStorage.getItem("portfolioTheme") || "dark";
+      applyTheme(saved);
+
+      const btn = document.getElementById("themeToggleBtn");
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    /* =========================================================================
+       3. SCROLL PROGRESS, NAV ACTIVE STATE, BACK TO TOP & REVEAL
+       ========================================================================= */
+    function initScrollFeatures() {
+      const progressBar = document.getElementById("scrollProgress");
+      const backBtn = document.getElementById("backToTopBtn");
+      const navLinks = document.querySelectorAll(".astro-navbar .nav-link");
+      const sections = Array.from(document.querySelectorAll("header[id], section[id]"));
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+        if (scrollTop > 360) {
+          backBtn.classList.add("show");
+        } else {
+          backBtn.classList.remove("show");
+        }
+
+        let currentId = "home";
+        sections.forEach((sec) => {
+          if (scrollTop >= sec.offsetTop - 140) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+      });
+
+      backBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+    }
+
+    /* =========================================================================
+       4. COPY SOURCE CODE BUTTONS
+       ========================================================================= */
+    function initCopyButtons() {
+      document.querySelectorAll(".copy-code-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-target"));
+          if (!target) return;
+
+          const text = target.textContent;
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand("copy");
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Copied';
+            setTimeout(() => {
+              btn.innerHTML = orig;
+            }, 1500);
+          } catch (err) {
+            // Fallback silently
+          }
+          document.body.removeChild(temp);
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. DEMO 1: FULL STACK INQUIRY FLOW
+       ========================================================================= */
+    function initFullStackDemo() {
+      const form = document.getElementById("inquiryForm");
+      const statusBox = document.getElementById("fsStatusBox");
+      const serverLog = document.getElementById("fsServerLog");
+      const dbTableBody = document.getElementById("fsDbTableBody");
+      const clearDbBtn = document.getElementById("clearDbBtn");
+
+      const defaultRecords = [
+        {
+          id: 1,
+          name: "Sarah Jenkins",
+          email: "sarah.j@techcorp.co.uk",
+          topic: "Graduate Full Stack Role",
+          createdAt: "2026-12-10 09:30"
+        }
+      ];
+
+      let dbRecords;
+      try {
+        dbRecords = JSON.parse(localStorage.getItem("mockInquiriesDb")) || [...defaultRecords];
+      } catch (e) {
+        dbRecords = [...defaultRecords];
+      }
+
+      function renderTable() {
+        dbTableBody.innerHTML = "";
+        if (!dbRecords.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.className = "text-center text-muted-custom small py-3";
+          td.textContent = "No records in inquiries table. Submit the form above to insert a row.";
+          tr.appendChild(td);
+          dbTableBody.appendChild(tr);
+          return;
+        }
+
+        dbRecords.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.id, row.name, row.email, row.topic, row.createdAt].forEach((val) => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          dbTableBody.appendChild(tr);
+        });
+      }
+
+      function mockServerEndpoint(payload) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!payload.name || payload.name.length < 2) {
+          return { status: 400, message: "400 Bad Request: Name must be at least 2 characters." };
+        }
+        if (!emailRegex.test(payload.email)) {
+          return { status: 400, message: "400 Bad Request: Invalid email address format." };
+        }
+        if (!payload.topic || payload.topic.length < 3) {
+          return { status: 400, message: "400 Bad Request: Topic is required (min 3 characters)." };
+        }
+
+        const newRecord = {
+          id: dbRecords.length ? dbRecords[dbRecords.length - 1].id + 1 : 1,
+          name: payload.name,
+          email: payload.email,
+          topic: payload.topic,
+          createdAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+        };
+        dbRecords.push(newRecord);
+        localStorage.setItem("mockInquiriesDb", JSON.stringify(dbRecords));
+        return { status: 201, message: "201 Created: Inquiry saved to database.", record: newRecord };
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById("fsName").value.trim(),
+          email: document.getElementById("fsEmail").value.trim(),
+          topic: document.getElementById("fsTopic").value.trim()
+        };
+
+        const response = mockServerEndpoint(payload);
+
+        serverLog.textContent =
+          "POST /api/inquiries.php HTTP/1.1\n" +
+          "Content-Type: application/json\n\n" +
+          "Request Body:\n" + JSON.stringify(payload, null, 2) + "\n\n" +
+          "SQL Prepared Statement:\n" +
+          "INSERT INTO inquiries (name, email, topic) VALUES (:name, :email, :topic);\n\n" +
+          "Server Response (" + response.status + "):\n" +
+          JSON.stringify(response, null, 2);
+
+        statusBox.textContent = response.message;
+        statusBox.className = "status-banner " + (response.status === 201 ? "ok" : "err");
+
+        if (response.status === 201) {
+          form.reset();
+          renderTable();
+        }
+      });
+
+      clearDbBtn.addEventListener("click", () => {
+        localStorage.removeItem("mockInquiriesDb");
+        dbRecords = [...defaultRecords];
+        renderTable();
+        serverLog.textContent = "Mock database reset to initial state.";
+        statusBox.className = "status-banner";
+      });
+
+      renderTable();
+    }
+
+    /* =========================================================================
+       6. DEMO 2: SANDBOXED SEMANTIC HTML5 IFRAME (ASTRO BOT THEME SYNCED)
+       ========================================================================= */
+    function initHtmlDemoIframe() {
+      const frame = document.getElementById("htmlDemoFrame");
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+
+      frame.addEventListener("load", () => {
+        syncIframeThemes(document.documentElement.getAttribute("data-theme") || "dark");
+      });
+
+      frame.srcdoc = `<!DOCTYPE html>
+<html lang="en" data-theme="${currentTheme}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 2: Semantic HTML5 Developer Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070E20;
+      --surface: #0F1C3A;
+      --border: rgba(0, 229, 255, 0.20);
+      --primary: #00E5FF;
+      --ps-blue: #0070D1;
+      --accent-gold: #FFD166;
+      --success: #2CE69B;
+      --text: #F4F8FF;
+      --muted: #9DB5DC;
+      --input-bg: #15254A;
+      --focus-ring: rgba(0, 229, 255, 0.28);
+    }
+    [data-theme="light"] {
+      --bg: #EEF4FF;
+      --surface: #FFFFFF;
+      --border: rgba(0, 112, 209, 0.20);
+      --primary: #0066CC;
+      --ps-blue: #0066CC;
+      --accent-gold: #D98A00;
+      --success: #059669;
+      --text: #0D1B38;
+      --muted: #4A608A;
+      --input-bg: #E2ECFF;
+      --focus-ring: rgba(0, 112, 209, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      font-family: 'Outfit', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    header, main, footer { max-width: 820px; margin: 0 auto; }
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--primary);
+      margin-top: 0;
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 0.6rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--accent-gold); }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    section {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    p { margin-top: 0; color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+    }
+    th {
+      background-color: var(--bg);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    label {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 0.55rem 0.75rem;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    button[type="submit"] {
+      background: linear-gradient(135deg, #0070D1, #00B4FF);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.35rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pujan Raj Joshi – Junior Full Stack Developer</h1>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Core Skills</a></li>
+        <li><a href="#contact">Contact Form</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <article>
+        <p>Graduating BSc IT student focused on building accessible, standards-compliant, and data-driven full stack web applications.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Core Technical Skills</h2>
+      <table>
+        <caption>Summary of Web Development Competencies</caption>
+        <thead>
+          <tr>
+            <th scope="col">Layer</th>
+            <th scope="col">Technologies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Front-End</td>
+            <td>HTML5, CSS3, Bootstrap 5, JavaScript (ES6+)</td>
+          </tr>
+          <tr>
+            <td>Back-End &amp; Database</td>
+            <td>PHP (PDO), MySQL, RESTful APIs, Git</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me (Native HTML5 Form Validation)</h2>
+      <form id="nativeForm" action="#contact" method="get">
+        <p>
+          <label for="fullname">Full Name (min 2 characters):</label><br>
+          <input type="text" id="fullname" name="fullname" required minlength="2" placeholder="Enter your full name">
+        </p>
+        <p>
+          <label for="email">Email Address:</label><br>
+          <input type="email" id="email" name="email" required placeholder="name@example.com">
+        </p>
+        <p>
+          <label for="role">Inquiry Type:</label><br>
+          <select id="role" name="role" required>
+            <option value="">-- Select an option --</option>
+            <option value="interview">Graduate Role Interview</option>
+            <option value="project">Web Project Collaboration</option>
+          </select>
+        </p>
+        <p>
+          <label for="message">Message:</label><br>
+          <textarea id="message" name="message" rows="3" required placeholder="Write your message here..."></textarea>
+        </p>
+        <p>
+          <button type="submit">Send Message</button>
+        </p>
+        <p id="formFeedback" style="color: var(--success); font-weight: 600;"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pujan Raj Joshi. Semantic HTML5 landmarks, accessible tables, and native form validation.</p>
+  </footer>
+  <script>
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_THEME") {
+        document.documentElement.setAttribute("data-theme", e.data.theme);
+      }
+    });
+    document.getElementById("nativeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("formFeedback").textContent = "Form passed native HTML5 validation!";
+      this.reset();
+    });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    /* =========================================================================
+       7. DEMO 3: SANDBOXED CSS3 LAYOUT IFRAME (ASTRO BOT THEME SYNCED)
+       ========================================================================= */
+    function initCssDemoIframe() {
+      const frame = document.getElementById("cssDemoFrame");
+      const browserFrame = document.getElementById("cssBrowserFrame");
+      const mobileBtn = document.getElementById("cssMobileBtn");
+      const desktopBtn = document.getElementById("cssDesktopBtn");
+      const badge = document.getElementById("cssViewportBadge");
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+
+      frame.addEventListener("load", () => {
+        syncIframeThemes(document.documentElement.getAttribute("data-theme") || "dark");
+      });
+
+      frame.srcdoc = `<!DOCTYPE html>
+<html lang="en" data-theme="${currentTheme}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 3: Responsive CSS3 Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070E20;
+      --surface: #0F1C3A;
+      --border: rgba(0, 229, 255, 0.20);
+      --primary: #00E5FF;
+      --accent-gold: #FFD166;
+      --text: #F4F8FF;
+      --muted: #9DB5DC;
+      --tag-bg: rgba(0, 229, 255, 0.14);
+      --hover-shadow: 0 12px 26px rgba(0, 229, 255, 0.22);
+    }
+    [data-theme="light"] {
+      --bg: #EEF4FF;
+      --surface: #FFFFFF;
+      --border: rgba(0, 112, 209, 0.20);
+      --primary: #0066CC;
+      --accent-gold: #D98A00;
+      --text: #0D1B38;
+      --muted: #4A608A;
+      --tag-bg: rgba(0, 112, 209, 0.12);
+      --hover-shadow: 0 10px 24px rgba(0, 112, 209, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      padding: 1.25rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      color: var(--accent-gold);
+    }
+    .wrapper { max-width: 980px; margin: 0 auto; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 2px solid var(--primary); }
+    .navbar .brand { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .navbar ul { list-style: none; display: flex; gap: 1.25rem; }
+    .navbar a { text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.92rem; }
+    .navbar a:hover { text-decoration: underline; }
+    .hero { margin-top: 1.25rem; padding: 1.35rem; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; }
+    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: 1.45rem; color: var(--text); }
+    .hero p { color: var(--muted); margin-top: 0.45rem; font-size: 0.94rem; }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.25rem; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--hover-shadow); }
+    .card h3 { font-family: 'Fredoka', sans-serif; color: var(--primary); margin-bottom: 0.45rem; font-size: 1.1rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .tag { display: inline-block; margin-top: 0.9rem; padding: 0.22rem 0.7rem; border-radius: 999px; background: var(--tag-bg); color: var(--primary); font-size: 0.78rem; font-weight: 700; width: fit-content; }
+    footer { margin-top: 1.5rem; padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    @media (min-width: 768px) {
+      .project-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <nav class="navbar">
+      <div class="brand">Pujan Raj Joshi – CSS3 Demo</div>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+    <section class="hero">
+      <h1>Mobile-First Responsive Layout</h1>
+      <p>Use the Mobile (375px) / Desktop (100%) buttons above to observe the CSS Grid transition from 1 column to 3 columns via <code>@media (min-width: 768px)</code>.</p>
+    </section>
+    <main class="project-grid" id="projects">
+      <article class="card">
+        <div>
+          <h3>CSS Box Model</h3>
+          <p>Applies <code>box-sizing: border-box</code> globally so padding and borders never break column widths.</p>
+        </div>
+        <span class="tag">Layout Control</span>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Flexbox Navigation</h3>
+          <p>Uses <code>display: flex</code> with <code>justify-content: space-between</code> for clean 1D alignment.</p>
+        </div>
+        <span class="tag">1D Alignment</span>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Responsive CSS Grid</h3>
+          <p>Two-dimensional grid tracks controlled via a mobile-first <code>@media (min-width: 768px)</code> breakpoint.</p>
+        </div>
+        <span class="tag">2D Grid System</span>
+      </article>
+    </main>
+    <footer>
+      <p>Styled via <code>styles.css</code> custom properties, Flexbox, and CSS Grid.</p>
+    </footer>
+  </div>
+  <script>
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_THEME") {
+        document.documentElement.setAttribute("data-theme", e.data.theme);
+      }
+    });
+  <\/script>
+</body>
+</html>`;
+
+      mobileBtn.addEventListener("click", () => {
+        browserFrame.style.maxWidth = "375px";
+        mobileBtn.classList.add("active");
+        desktopBtn.classList.remove("active");
+        badge.textContent = "Mobile 375px (1 Column)";
+      });
+
+      desktopBtn.addEventListener("click", () => {
+        browserFrame.style.maxWidth = "100%";
+        desktopBtn.classList.add("active");
+        mobileBtn.classList.remove("active");
+        badge.textContent = "Desktop ≥ 768px (3 Columns)";
+      });
+    }
+
+    /* =========================================================================
+       8. DEMO 5: JAVASCRIPT INTERACTIVE SKILL TRACKER
+       ========================================================================= */
+    function initJavaScriptSkillTracker() {
+      const skillInput = document.getElementById("skillInput");
+      const filterInput = document.getElementById("filterInput");
+      const addBtn = document.getElementById("addSkillBtn");
+      const errorMsg = document.getElementById("skillErrorMsg");
+      const skillList = document.getElementById("skillList");
+      const countInfo = document.getElementById("skillCountInfo");
+
+      let skills;
+      try {
+        skills = JSON.parse(localStorage.getItem("devSkills")) || [
+          "HTML5", "CSS3", "Bootstrap 5", "JavaScript (ES6+)", "PHP & PDO"
+        ];
+      } catch (e) {
+        skills = ["HTML5", "CSS3", "Bootstrap 5", "JavaScript (ES6+)", "PHP & PDO"];
+      }
+
+      function renderSkills(filterText = "") {
+        skillList.innerHTML = "";
+        const filtered = skills.filter((skill) =>
+          skill.toLowerCase().includes(filterText.toLowerCase())
+        );
+
+        filtered.forEach((skill) => {
+          const li = document.createElement("li");
+          li.className = "skill-item";
+
+          const span = document.createElement("span");
+          span.className = "fw-semibold";
+          span.textContent = skill;
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.textContent = "Remove";
+          removeBtn.className = "btn btn-sm btn-outline-danger rounded-pill py-0 px-3";
+          removeBtn.addEventListener("click", () => {
+            const idx = skills.indexOf(skill);
+            if (idx > -1) {
+              skills.splice(idx, 1);
+              saveAndRender();
+            }
+          });
+
+          li.appendChild(span);
+          li.appendChild(removeBtn);
+          skillList.appendChild(li);
+        });
+
+        countInfo.textContent = `Showing ${filtered.length} of ${skills.length} saved skills (persisted in localStorage).`;
+      }
+
+      function saveAndRender() {
+        localStorage.setItem("devSkills", JSON.stringify(skills));
+        renderSkills(filterInput.value);
+      }
+
+      function addSkill() {
+        const value = skillInput.value.trim();
+        if (value.length < 2) {
+          errorMsg.textContent = "Please enter a skill name of at least 2 characters.";
+          return;
+        }
+        if (skills.some((s) => s.toLowerCase() === value.toLowerCase())) {
+          errorMsg.textContent = "This skill is already in your list.";
+          return;
+        }
+        errorMsg.textContent = "";
+        skills.push(value);
+        skillInput.value = "";
+        saveAndRender();
+      }
+
+      addBtn.addEventListener("click", addSkill);
+      skillInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addSkill();
+      });
+      filterInput.addEventListener("input", (e) => renderSkills(e.target.value));
+
+      renderSkills();
+    }
+
+    /* =========================================================================
+       9. MULTI-FILE GITHUB PAGES ZIP EXPORTER (7 SEPARATE FILES)
+       ========================================================================= */
+    function initZipDownloader() {
+      const btn = document.getElementById("downloadZipBtn");
+      if (!btn) return;
+
+      btn.addEventListener("click", async () => {
+        if (typeof JSZip === "undefined") {
+          btn.innerHTML = '<i class="bi bi-exclamation-triangle me-1"></i> Reload &amp; Retry';
+          return;
+        }
+
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Packing ZIP...';
+
+        try {
+          const zip = new JSZip();
+
+          // 1. Extract main CSS into standalone styles.css
+          const styleEl = document.querySelector("head style");
+          const stylesCss = styleEl ? styleEl.textContent.trim() : "";
+          zip.file("styles.css", stylesCss + "\n");
+
+          // 2. Build clean standalone index.html linked to styles.css
+          const docClone = document.documentElement.cloneNode(true);
+          const cloneStyle = docClone.querySelector("head style");
+          if (cloneStyle) {
+            const linkEl = document.createElement("link");
+            linkEl.setAttribute("rel", "stylesheet");
+            linkEl.setAttribute("href", "styles.css");
+            cloneStyle.replaceWith(linkEl);
+          }
+          // Remove JSZip script & Download button from the exported GitHub copy
+          docClone.querySelectorAll('script[src*="jszip"]').forEach((el) => el.remove());
+          const cloneZipBtn = docClone.querySelector("#downloadZipBtn");
+          if (cloneZipBtn) cloneZipBtn.remove();
+          // Clear runtime-populated iframe srcdoc/tables so they initialize fresh
+          docClone.querySelectorAll("iframe").forEach((f) => f.removeAttribute("srcdoc"));
+          const exportedIndex = "<!DOCTYPE html>\n" + docClone.outerHTML;
+          zip.file("index.html", exportedIndex);
+
+          // Shared Astro Bot header/styles for standalone demo pages
+          const sharedHead = (title) => `<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title} | Pujan Raj Joshi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>`;
+
+          // 3. Standalone fullstack-demo.html
+          const fullstackDemo = `${sharedHead("Demo 1: Full Stack Flow")}
+<body class="py-4">
+  <div class="container" style="max-width: 960px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom" style="border-color: var(--border-strong) !important;">
+      <h1 class="h3 fw-bold mb-0" style="color: var(--astro-cyan);">Demo 1: Full Stack Request–Response &amp; Database Flow</h1>
+      <a href="index.html" class="btn btn-outline-astro btn-sm">&larr; Back to Portfolio</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="astro-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3" style="color: var(--astro-cyan);">1. Front-End Client Form</h2>
+          <form id="inquiryForm" novalidate>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="name">Full Name</label><input id="name" class="form-control astro-input" placeholder="e.g. Alex Taylor" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="email">Email Address</label><input id="email" type="email" class="form-control astro-input" placeholder="e.g. alex@example.com" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="topic">Inquiry Topic</label><input id="topic" class="form-control astro-input" placeholder="e.g. Junior Developer Interview" required></div>
+            <button type="submit" class="btn btn-astro btn-sm">Send HTTP POST</button>
+            <button type="button" id="clearDbBtn" class="btn btn-outline-astro btn-sm ms-1">Reset DB</button>
+          </form>
+          <div id="statusBox" class="status-banner"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="astro-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-2" style="color: var(--ps-gold);">2. Server-Side Log (Simulated API)</h2>
+          <pre id="serverLog" class="server-log-box">Waiting for client HTTP POST request...</pre>
+        </div>
+      </div>
+    </div>
+    <div class="astro-card p-4 mt-4">
+      <h2 class="h5 fw-bold mb-3" style="color: var(--ps-green);">3. Database Layer (inquiries Table)</h2>
+      <div class="table-responsive"><table class="table astro-table"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Topic</th><th>Created At</th></tr></thead><tbody id="dbTableBody"></tbody></table></div>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById("inquiryForm"), statusBox = document.getElementById("statusBox"), serverLog = document.getElementById("serverLog"), dbTableBody = document.getElementById("dbTableBody");
+    const defaults = [{ id: 1, name: "Sarah Jenkins", email: "sarah.j@techcorp.co.uk", topic: "Graduate Full Stack Role", createdAt: "2026-12-10 09:30" }];
+    let dbRecords = JSON.parse(localStorage.getItem("mockInquiriesDb")) || [...defaults];
+    function render() {
+      dbTableBody.innerHTML = "";
+      dbRecords.forEach(r => { const tr = document.createElement("tr"); [r.id, r.name, r.email, r.topic, r.createdAt].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); dbTableBody.appendChild(tr); });
+    }
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const payload = { name: document.getElementById("name").value.trim(), email: document.getElementById("email").value.trim(), topic: document.getElementById("topic").value.trim() };
+      const ok = payload.name.length >= 2 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email) && payload.topic.length >= 3;
+      const res = ok ? { status: 201, message: "201 Created: Inquiry saved to database." } : { status: 400, message: "400 Bad Request: Please provide valid name, email, and topic." };
+      if (ok) { dbRecords.push({ id: dbRecords.length + 1, ...payload, createdAt: new Date().toISOString().slice(0,16).replace("T"," ") }); localStorage.setItem("mockInquiriesDb", JSON.stringify(dbRecords)); form.reset(); render(); }
+      serverLog.textContent = "POST /api/inquiries.php HTTP/1.1\\n\\n" + JSON.stringify(payload, null, 2) + "\\n\\nSQL: INSERT INTO inquiries (name, email, topic) VALUES (:name, :email, :topic);\\n\\nResponse: " + JSON.stringify(res, null, 2);
+      statusBox.textContent = res.message; statusBox.className = "status-banner " + (ok ? "ok" : "err");
+    });
+    document.getElementById("clearDbBtn").addEventListener("click", () => { localStorage.removeItem("mockInquiriesDb"); dbRecords = [...defaults]; render(); serverLog.textContent = "Mock DB reset."; statusBox.className = "status-banner"; });
+    render();
+  <\/script>
+</body>
+</html>`;
+          zip.file("fullstack-demo.html", fullstackDemo);
+
+          // 4. Standalone html-demo.html (extracted from iframe template + Back link)
+          const htmlFrame = document.getElementById("htmlDemoFrame");
+          const htmlDemo = (htmlFrame && htmlFrame.srcdoc ? htmlFrame.srcdoc : "").replace(
+            '<li><a href="#about">About Me</a></li>',
+            '<li><a href="index.html">&larr; Back to Portfolio</a></li>\n        <li><a href="#about">About Me</a></li>'
+          );
+          zip.file("html-demo.html", htmlDemo);
+
+          // 5. Standalone css-demo.html (extracted from iframe template + Back link)
+          const cssFrame = document.getElementById("cssDemoFrame");
+          const cssDemo = (cssFrame && cssFrame.srcdoc ? cssFrame.srcdoc : "").replace(
+            '<li><a href="#projects">Projects</a></li>',
+            '<li><a href="index.html">&larr; Back to Portfolio</a></li>\n        <li><a href="#projects">Projects</a></li>'
+          );
+          zip.file("css-demo.html", cssDemo);
+
+          // 6. Standalone bootstrap-demo.html
+          const bootstrapDemo = `${sharedHead("Demo 4: Bootstrap 5 Showcase")}
+<body class="py-4">
+  <div class="container" style="max-width: 960px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom" style="border-color: var(--border-strong) !important;">
+      <h1 class="h3 fw-bold mb-0" style="color: var(--astro-cyan);">Demo 4: Bootstrap 5 Responsive Showcase</h1>
+      <a href="index.html" class="btn btn-outline-astro btn-sm">&larr; Back to Portfolio</a>
+    </div>
+    <div class="astro-card p-4">
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4"><div class="card bs-embed-card h-100"><div class="card-body d-flex flex-column"><h5 class="h6 fw-bold" style="color: var(--astro-cyan);">Cit-E Cycling Portal</h5><p class="small text-muted-custom flex-grow-1">PHP, MySQL, and Bootstrap 5 competition portal.</p><button class="btn btn-astro btn-sm align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">View Architecture</button></div></div></div>
+        <div class="col-12 col-md-6 col-lg-4"><div class="card bs-embed-card h-100"><div class="card-body"><h5 class="h6 fw-bold" style="color: var(--ps-gold);">Responsive UI Kit</h5><p class="small text-muted-custom">Bootstrap spacing utilities, responsive cards, and alerts.</p><span class="ps-badge-pill">Bootstrap 5</span></div></div></div>
+        <div class="col-12 col-md-6 col-lg-4"><div class="card bs-embed-card h-100"><div class="card-body"><h5 class="h6 fw-bold" style="color: var(--ps-green);">Mobile-First Tables</h5><p class="small text-muted-custom">Uses <code>.table-responsive</code> for smartphone screens.</p><span class="ps-badge-pill">Mobile Ready</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade astro-modal" id="infoModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" style="color: var(--astro-cyan);">Project Architecture</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-muted-custom">Built with Bootstrap 5 responsive components, prepared PDO queries, and session authentication.</div><div class="modal-footer"><button type="button" class="btn btn-outline-astro btn-sm" data-bs-dismiss="modal">Close</button></div></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>
+</body>
+</html>`;
+          zip.file("bootstrap-demo.html", bootstrapDemo);
+
+          // 7. Standalone javascript-demo.html
+          const jsDemo = `${sharedHead("Demo 5: JavaScript Skill Tracker")}
+<body class="py-4">
+  <div class="container" style="max-width: 720px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom" style="border-color: var(--border-strong) !important;">
+      <h1 class="h3 fw-bold mb-0" style="color: var(--astro-cyan);">Demo 5: Interactive Skill Tracker</h1>
+      <a href="index.html" class="btn btn-outline-astro btn-sm">&larr; Back to Portfolio</a>
+    </div>
+    <div class="astro-card p-4">
+      <div class="input-group mb-3"><input id="skillInput" class="form-control astro-input" placeholder="Add a technical skill (e.g. MySQL, Git)"><button id="addBtn" class="btn btn-astro ms-2">Add Skill</button></div>
+      <input id="filterInput" class="form-control astro-input mb-2" placeholder="Filter skills in real time...">
+      <p id="errorMsg" class="small fw-semibold" style="color: var(--danger); min-height: 1.25rem;"></p>
+      <ul id="skillList" class="list-unstyled"></ul>
+      <p id="countInfo" class="small text-muted-custom mb-0"></p>
+    </div>
+  </div>
+  <script>
+    const skillInput = document.getElementById("skillInput"), filterInput = document.getElementById("filterInput"), errorMsg = document.getElementById("errorMsg"), skillList = document.getElementById("skillList"), countInfo = document.getElementById("countInfo");
+    let skills = JSON.parse(localStorage.getItem("devSkills")) || ["HTML5", "CSS3", "Bootstrap 5", "JavaScript (ES6+)", "PHP & PDO"];
+    function render(q = "") {
+      skillList.innerHTML = "";
+      const list = skills.filter(s => s.toLowerCase().includes(q.toLowerCase()));
+      list.forEach(s => {
+        const li = document.createElement("li"); li.className = "skill-item";
+        const sp = document.createElement("span"); sp.textContent = s;
+        const b = document.createElement("button"); b.textContent = "Remove"; b.className = "btn btn-sm btn-outline-danger rounded-pill py-0 px-3";
+        b.onclick = () => { skills.splice(skills.indexOf(s), 1); localStorage.setItem("devSkills", JSON.stringify(skills)); render(filterInput.value); };
+        li.append(sp, b); skillList.appendChild(li);
+      });
+      countInfo.textContent = "Showing " + list.length + " of " + skills.length + " saved skills (localStorage).";
+    }
+    function add() {
+      const v = skillInput.value.trim();
+      if (v.length < 2) { errorMsg.textContent = "Enter at least 2 characters."; return; }
+      if (skills.some(s => s.toLowerCase() === v.toLowerCase())) { errorMsg.textContent = "Skill already exists."; return; }
+      errorMsg.textContent = ""; skills.push(v); skillInput.value = ""; localStorage.setItem("devSkills", JSON.stringify(skills)); render(filterInput.value);
+    }
+    document.getElementById("addBtn").addEventListener("click", add);
+    skillInput.addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+    filterInput.addEventListener("input", e => render(e.target.value));
+    render();
+  <\/script>
+</body>
+</html>`;
+          zip.file("javascript-demo.html", jsDemo);
+
+          // Trigger download
+          const blob = await zip.generateAsync({ type: "blob" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Pujan-Raj-Joshi-AstroBot-Portfolio.zip";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+
+          btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Downloaded!';
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        } catch (err) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      });
+    }
+
+    /* =========================================================================
+       INITIALIZE ALL PORTFOLIO FEATURES ON DOM READY
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      initRetroMacArtifact();
+      initThemeToggle();
+      initScrollFeatures();
+      initCopyButtons();
+      initFullStackDemo();
+      initHtmlDemoIframe();
+      initCssDemoIframe();
+      initJavaScriptSkillTracker();
+      initZipDownloader();
+    });
+  </script>
+
+</body></html>

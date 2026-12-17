@@ -1,0 +1,714 @@
+/* =========================================================================
+       ASTRO BOT PLAYSTATION THEME TOKENS (COSMIC NIGHT & CERAMIC DAY)
+       ========================================================================= */
+    :root {
+      --bg-body: #070E20;
+      --bg-surface: #0F1C3A;
+      --bg-surface-2: #15254A;
+      --bg-nav: rgba(7, 14, 32, 0.85);
+      --border-subtle: rgba(0, 229, 255, 0.16);
+      --border-strong: rgba(0, 229, 255, 0.34);
+      --text-main: #F4F8FF;
+      --text-muted: #9DB5DC;
+      --ps-blue: #0070D1;
+      --ps-blue-bright: #1E90FF;
+      --astro-cyan: #00E5FF;
+      --astro-cyan-soft: rgba(0, 229, 255, 0.14);
+      --ps-pink: #FF4D8D;
+      --ps-green: #2CE69B;
+      --ps-gold: #FFD166;
+      --danger: #FF5C77;
+      --code-bg: #050B18;
+      --shadow-card: 0 20px 45px rgba(0, 8, 28, 0.55), 0 0 0 1px rgba(0, 229, 255, 0.08);
+      --glow-cyan: 0 0 24px rgba(0, 229, 255, 0.35);
+      --focus-ring: rgba(0, 229, 255, 0.30);
+      --hero-title-color: #FFFFFF;
+      --hero-title-shadow: 0 4px 0 #005BB5, 0 8px 0 #00397A, 0 16px 32px rgba(0, 229, 255, 0.38);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #EEF4FF;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #E2ECFF;
+      --bg-nav: rgba(238, 244, 255, 0.88);
+      --border-subtle: rgba(0, 112, 209, 0.16);
+      --border-strong: rgba(0, 112, 209, 0.34);
+      --text-main: #0D1B38;
+      --text-muted: #4A608A;
+      --ps-blue: #0066CC;
+      --ps-blue-bright: #0084FF;
+      --astro-cyan: #0099CC;
+      --astro-cyan-soft: rgba(0, 112, 209, 0.10);
+      --ps-pink: #E63975;
+      --ps-green: #059669;
+      --ps-gold: #D98A00;
+      --danger: #DC2626;
+      --code-bg: #0A152C;
+      --shadow-card: 0 16px 36px rgba(0, 62, 138, 0.12), 0 0 0 1px rgba(0, 112, 209, 0.08);
+      --glow-cyan: 0 0 18px rgba(0, 112, 209, 0.22);
+      --focus-ring: rgba(0, 112, 209, 0.25);
+      --hero-title-color: #0058B8;
+      --hero-title-shadow: 0 4px 0 #BBD6FF, 0 8px 18px rgba(0, 112, 209, 0.22);
+    }
+
+    /* =========================================================================
+       BASE & PLAYFUL ASTRO TYPOGRAPHY
+       ========================================================================= */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(0, 112, 209, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(0, 112, 209, 0.12), transparent 50%);
+    }
+
+    h1, h2, h3, h4, .astro-font {
+      font-family: 'Fredoka', 'Outfit', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    code, pre, .mono-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .text-muted-custom {
+      color: var(--text-muted) !important;
+    }
+
+    /* Subtle PlayStation Grid Overlay */
+    .ps-bg-symbols {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.13;
+    }
+
+    .ps-sym {
+      position: absolute;
+      font-weight: 800;
+      font-size: 2.1rem;
+      user-select: none;
+      animation: floatSym 12s ease-in-out infinite;
+    }
+
+    .ps-sym.tri { color: var(--ps-green); top: 14%; left: 6%; animation-delay: 0s; }
+    .ps-sym.cir { color: var(--ps-pink); top: 32%; right: 6%; animation-delay: 2.5s; }
+    .ps-sym.crs { color: var(--astro-cyan); top: 68%; left: 4%; animation-delay: 5s; }
+    .ps-sym.sqr { color: #B47CFF; top: 82%; right: 9%; animation-delay: 7.5s; }
+
+    @keyframes floatSym {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(12deg); }
+    }
+
+    nav, header, section, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       DUALSENSE LIGHTBAR PROGRESS & GLASS NAVBAR
+       ========================================================================= */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ps-blue), var(--astro-cyan), var(--ps-green));
+      box-shadow: 0 0 12px var(--astro-cyan);
+      z-index: 1080;
+      transition: width 0.08s linear;
+    }
+
+    .astro-navbar {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .astro-navbar .navbar-brand {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bot-visor-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 34px;
+      height: 22px;
+      border-radius: 999px;
+      background: #071329;
+      border: 2px solid var(--astro-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    }
+
+    .bot-visor-mini span {
+      width: 5px;
+      height: 8px;
+      border-radius: 999px;
+      background: #00E5FF;
+      box-shadow: 0 0 6px #00E5FF;
+      animation: visorBlink 4.2s infinite;
+    }
+
+    @keyframes visorBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.15); }
+    }
+
+    .astro-navbar .nav-link {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .astro-navbar .nav-link:hover,
+    .astro-navbar .nav-link.active {
+      color: var(--astro-cyan);
+      background-color: var(--astro-cyan-soft);
+    }
+
+    .theme-toggle-btn {
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.4rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--astro-cyan);
+      color: var(--astro-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* =========================================================================
+       HERO SECTION: ASTRO BOT 3D TITLE + RETRO MACINTOSH ARTIFACT
+       ========================================================================= */
+    .hero-section {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .astro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background-color: var(--astro-cyan-soft);
+      color: var(--astro-cyan);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .ps-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(0, 112, 209, 0.22), rgba(0, 229, 255, 0.16));
+      color: var(--astro-cyan);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* BIG ASTRO BOT WORLD STYLE NAME */
+    .astro-hero-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.9rem, 6.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--hero-title-color);
+      text-shadow: var(--hero-title-shadow);
+      letter-spacing: -0.02em;
+      animation: astroPopIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .astro-hero-sub {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--astro-cyan), #7CEEFF, var(--ps-green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    [data-theme="light"] .astro-hero-sub {
+      background: linear-gradient(90deg, #0066CC, #0099CC, #059669);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dualsense-bar {
+      height: 5px;
+      width: 140px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ps-blue), var(--astro-cyan), var(--ps-green));
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.65);
+      margin: 1rem 0 1.5rem;
+    }
+
+    @keyframes astroPopIn {
+      0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =========================================================================
+       TOP-RIGHT COLLECTIBLE: VINTAGE MACINTOSH ARTIFACT (ASTRO'S PLAYROOM STYLE)
+       ========================================================================= */
+    .mac-pedestal-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 0.5rem 0.5rem;
+    }
+
+    .mac-halo {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.25) 0%, rgba(0, 112, 209, 0.10) 48%, transparent 72%);
+      filter: blur(8px);
+      z-index: 0;
+      animation: haloPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .retro-mac-unit {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 345px;
+      animation: macHover 4.8s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes macHover {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-10px) rotate(0.6deg); }
+    }
+
+    .mac-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 24px 28px rgba(0, 10, 30, 0.55));
+    }
+
+    [data-theme="light"] .mac-svg {
+      filter: drop-shadow(0 20px 24px rgba(0, 52, 120, 0.22));
+    }
+
+    .mac-led-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: visorBlink 3.8s infinite;
+    }
+
+    .mac-caption-pill {
+      position: relative;
+      z-index: 2;
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--astro-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* =========================================================================
+       ASTRO BOT GLOSSY CARDS, BUTTONS & SECTIONS
+       ========================================================================= */
+    .astro-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .astro-card-inner {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+
+    .competency-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+      transition: all 0.22s ease;
+    }
+
+    .competency-chip:hover {
+      border-color: var(--astro-cyan);
+      transform: translateY(-3px);
+      box-shadow: var(--glow-cyan);
+      color: var(--text-main);
+    }
+
+    .competency-chip i {
+      font-size: 1.35rem;
+      color: var(--astro-cyan);
+    }
+
+    .btn-astro {
+      background: linear-gradient(135deg, var(--ps-blue), var(--ps-blue-bright));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.55rem 1.25rem;
+      box-shadow: 0 6px 18px rgba(0, 112, 209, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-astro:hover,
+    .btn-astro:focus {
+      background: linear-gradient(135deg, #0082F0, #00C2FF);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.42);
+    }
+
+    .btn-outline-astro {
+      background-color: transparent;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.48rem 1.05rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-astro:hover,
+    .btn-outline-astro.active {
+      border-color: var(--astro-cyan);
+      background-color: var(--astro-cyan-soft);
+      color: var(--astro-cyan);
+    }
+
+    .section-block {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================================================
+       FORM CONTROLS, TABLES & BROWSER FRAMES
+       ========================================================================= */
+    .astro-input {
+      background-color: var(--bg-body) !important;
+      color: var(--text-main) !important;
+      border: 1.5px solid var(--border-strong) !important;
+      border-radius: 12px !important;
+    }
+
+    .astro-input::placeholder {
+      color: var(--text-muted) !important;
+      opacity: 0.85;
+    }
+
+    .astro-input:focus {
+      border-color: var(--astro-cyan) !important;
+      box-shadow: 0 0 0 3px var(--focus-ring) !important;
+    }
+
+    .astro-table {
+      color: var(--text-main);
+      margin-bottom: 0;
+    }
+
+    .astro-table thead th {
+      background-color: var(--bg-body);
+      color: var(--astro-cyan);
+      border-bottom: 1.5px solid var(--border-strong);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .astro-table td, .astro-table th {
+      border-color: var(--border-subtle);
+      padding: 0.72rem 0.85rem;
+      vertical-align: middle;
+    }
+
+    .browser-frame {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: var(--bg-surface-2);
+      transition: max-width 0.35s ease;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background-color: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .chrome-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chrome-dots span:nth-child(1) { background: var(--ps-pink); }
+    .chrome-dots span:nth-child(2) { background: var(--ps-gold); }
+    .chrome-dots span:nth-child(3) { background: var(--ps-green); }
+
+    .chrome-url {
+      flex: 1;
+      min-width: 160px;
+      max-width: 380px;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.22rem 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .demo-iframe {
+      width: 100%;
+      border: 0;
+      display: block;
+      background-color: var(--bg-body);
+    }
+
+    .code-panel {
+      background-color: var(--code-bg);
+      color: #DDF4FF;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .server-log-box {
+      background-color: var(--code-bg);
+      color: #7CF7FF;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      min-height: 240px;
+      max-height: 310px;
+      overflow: auto;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-banner.ok {
+      display: block;
+      background-color: rgba(44, 230, 155, 0.14);
+      border: 1px solid rgba(44, 230, 155, 0.40);
+      color: var(--ps-green);
+    }
+
+    .status-banner.err {
+      display: block;
+      background-color: rgba(255, 92, 119, 0.14);
+      border: 1px solid rgba(255, 92, 119, 0.40);
+      color: var(--danger);
+    }
+
+    /* =========================================================================
+       DEMO 4 (BOOTSTRAP) & DEMO 5 (JS TRACKER)
+       ========================================================================= */
+    .bs-embed-nav {
+      background-color: var(--bg-body);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.15rem;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .bs-embed-body {
+      background-color: var(--bg-surface-2);
+      padding: 1.35rem;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .bs-embed-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      color: var(--text-main);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bs-embed-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--astro-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.72rem 1rem;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 0.55rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .skill-item:hover {
+      border-color: var(--astro-cyan);
+      transform: translateX(4px);
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL, BACK TO TOP & MODAL
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backToTopBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--astro-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1050;
+    }
+
+    #backToTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backToTopBtn:hover {
+      background-color: var(--ps-blue);
+      color: #FFFFFF;
+      border-color: var(--astro-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .astro-modal .modal-content {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .astro-modal .modal-header,
+    .astro-modal .modal-footer {
+      border-color: var(--border-subtle);
+    }

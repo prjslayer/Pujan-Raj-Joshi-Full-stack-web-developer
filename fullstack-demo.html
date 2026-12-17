@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 1: Full Stack Flow | Pujan Raj Joshi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="py-4">
+  <div class="container" style="max-width: 960px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom" style="border-color: var(--border-strong) !important;">
+      <h1 class="h3 fw-bold mb-0" style="color: var(--astro-cyan);">Demo 1: Full Stack Request–Response &amp; Database Flow</h1>
+      <a href="index.html" class="btn btn-outline-astro btn-sm">&larr; Back to Portfolio</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="astro-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3" style="color: var(--astro-cyan);">1. Front-End Client Form</h2>
+          <form id="inquiryForm" novalidate>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="name">Full Name</label><input id="name" class="form-control astro-input" placeholder="e.g. Alex Taylor" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="email">Email Address</label><input id="email" type="email" class="form-control astro-input" placeholder="e.g. alex@example.com" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold" for="topic">Inquiry Topic</label><input id="topic" class="form-control astro-input" placeholder="e.g. Junior Developer Interview" required></div>
+            <button type="submit" class="btn btn-astro btn-sm">Send HTTP POST</button>
+            <button type="button" id="clearDbBtn" class="btn btn-outline-astro btn-sm ms-1">Reset DB</button>
+          </form>
+          <div id="statusBox" class="status-banner"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="astro-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-2" style="color: var(--ps-gold);">2. Server-Side Log (Simulated API)</h2>
+          <pre id="serverLog" class="server-log-box">Waiting for client HTTP POST request...</pre>
+        </div>
+      </div>
+    </div>
+    <div class="astro-card p-4 mt-4">
+      <h2 class="h5 fw-bold mb-3" style="color: var(--ps-green);">3. Database Layer (inquiries Table)</h2>
+      <div class="table-responsive"><table class="table astro-table"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Topic</th><th>Created At</th></tr></thead><tbody id="dbTableBody"></tbody></table></div>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById("inquiryForm"), statusBox = document.getElementById("statusBox"), serverLog = document.getElementById("serverLog"), dbTableBody = document.getElementById("dbTableBody");
+    const defaults = [{ id: 1, name: "Sarah Jenkins", email: "sarah.j@techcorp.co.uk", topic: "Graduate Full Stack Role", createdAt: "2026-12-10 09:30" }];
+    let dbRecords = JSON.parse(localStorage.getItem("mockInquiriesDb")) || [...defaults];
+    function render() {
+      dbTableBody.innerHTML = "";
+      dbRecords.forEach(r => { const tr = document.createElement("tr"); [r.id, r.name, r.email, r.topic, r.createdAt].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); dbTableBody.appendChild(tr); });
+    }
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const payload = { name: document.getElementById("name").value.trim(), email: document.getElementById("email").value.trim(), topic: document.getElementById("topic").value.trim() };
+      const ok = payload.name.length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) && payload.topic.length >= 3;
+      const res = ok ? { status: 201, message: "201 Created: Inquiry saved to database." } : { status: 400, message: "400 Bad Request: Please provide valid name, email, and topic." };
+      if (ok) { dbRecords.push({ id: dbRecords.length + 1, ...payload, createdAt: new Date().toISOString().slice(0,16).replace("T"," ") }); localStorage.setItem("mockInquiriesDb", JSON.stringify(dbRecords)); form.reset(); render(); }
+      serverLog.textContent = "POST /api/inquiries.php HTTP/1.1\n\n" + JSON.stringify(payload, null, 2) + "\n\nSQL: INSERT INTO inquiries (name, email, topic) VALUES (:name, :email, :topic);\n\nResponse: " + JSON.stringify(res, null, 2);
+      statusBox.textContent = res.message; statusBox.className = "status-banner " + (ok ? "ok" : "err");
+    });
+    document.getElementById("clearDbBtn").addEventListener("click", () => { localStorage.removeItem("mockInquiriesDb"); dbRecords = [...defaults]; render(); serverLog.textContent = "Mock DB reset."; statusBox.className = "status-banner"; });
+    render();
+  </script>
+</body>
+</html>
